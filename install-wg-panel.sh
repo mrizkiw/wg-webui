@@ -1,7 +1,9 @@
 #!/bin/bash
 
+export DEBIAN_FRONTEND=noninteractive
+
 echo "=== UPDATE SYSTEM ==="
-apt update -y && apt upgrade -y
+apt update -y && apt-get -y -o Dpkg::Options::="--force-confold" upgrade
 
 echo "=== INSTALL DOCKER ==="
 apt install -y docker.io curl
